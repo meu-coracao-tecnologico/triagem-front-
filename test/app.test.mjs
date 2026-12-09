@@ -81,3 +81,14 @@ test('smoke: o app mostra o número do SAMU (192)', { skip: semIndex }, () => {
   const textos = arquivosDoApp(RAIZ, ['.html', '.js']).map(ler).join('\n');
   assert.match(textos, /\b192\b/);
 });
+
+test('regras: sair da página e voltar pelo cache do navegador apagam as respostas (#9)', () => {
+  const app = ler(join(RAIZ, 'js/app.js'));
+  assert.match(app, /addEventListener\('pagehide', limparTudo\)/);
+  assert.match(app, /addEventListener\('pageshow', \(e\) => e\.persisted && limparTudo\(\)\)/);
+  // limparTudo zera respostas e cenário antes de voltar ao início.
+  const limpar = app.slice(app.indexOf('function limparTudo'), app.indexOf('function voltar'));
+  assert.match(limpar, /respostas = \{\};/);
+  assert.match(limpar, /cenario = null;/);
+  assert.doesNotMatch(limpar, /addEventListener/, 'os ouvintes da página ficam fora de limparTudo');
+});

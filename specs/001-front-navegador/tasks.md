@@ -10,7 +10,7 @@ Formato: `[ID] [P?] Descrição (issue)`. Marque `[x]` só depois de verificar.
 - [x] T006 [P] Fatores de risco (#6)
 - [x] T007 Revisão com resumo, edição e cenários manuais; botões de cenário inteiros na cor (#7)
 - [x] T008 Telas de resultado verde, amarelo e vermelho, ocupando a tela inteira na cor do cenário (#8)
-- [ ] T009 Descarte das respostas em todos os caminhos de saída (#9)
+- [x] T009 Descarte das respostas em todos os caminhos de saída (#9)
 - [ ] T010 [P] Checklist LGPD e plano de testes (#10)
 - [ ] T011 [P] Testes em 3 modelos de celular (#11)
 - [ ] T012 [P] Teste de usabilidade mobile (#12)

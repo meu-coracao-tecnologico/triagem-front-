@@ -415,4 +415,9 @@ app.addEventListener('click', (e) => {
   if (alvo) ACOES[alvo.dataset.acao](alvo);
 });
 
+// Sair da página apaga tudo (regra 3.5.8). Se o navegador guardar a página no cache e ela voltar
+// pelo Voltar/Avançar, o pageshow apaga de novo: nenhuma resposta antiga reaparece.
+addEventListener('pagehide', limparTudo);
+addEventListener('pageshow', (e) => e.persisted && limparTudo());
+
 ir('inicio');
