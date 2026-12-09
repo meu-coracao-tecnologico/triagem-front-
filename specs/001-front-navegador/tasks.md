@@ -14,7 +14,7 @@ Formato: `[ID] [P?] Descrição (issue)`. Marque `[x]` só depois de verificar.
 - [ ] T010 [P] Checklist LGPD e plano de testes (#10)
 - [ ] T011 [P] Testes em 3 modelos de celular (#11)
 - [ ] T012 [P] Teste de usabilidade mobile (#12)
-- [ ] T013 Funcionar sem internet depois do primeiro carregamento, se sobrar tempo (#13)
+- [x] T013 Funcionar sem internet depois do primeiro carregamento, se sobrar tempo (#13)
 - [ ] T014 Documentação de limitações e riscos (#14)
 - [ ] T015 Relatório final e termo de encerramento (#15)
 - [ ] T016 Ensaio geral e apresentação (#16)

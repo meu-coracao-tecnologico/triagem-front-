@@ -26,9 +26,13 @@ Os testes usam só o Node 22. O CI roda `node --test` a cada push na `main` e em
 ```
 index.html        faixa de teste e #app, onde as telas são desenhadas
 css/tokens.css    cores, fontes, espaços e tempos (carregue antes do resto)
-css/estilo.css    base, componentes e moldura das telas
-js/textos.js      perguntas, opções e mensagens (textos da Fase 2)
+css/estilo.css    base, componentes, moldura das telas e revisão
+css/capa.css      capa (tela inicial) e a animação do Começar
+css/resultado.css resultado na cor do cenário e o "Preparando o cenário"
+js/textos.js      perguntas, opções, orientações e avisos (textos da Fase 2)
+js/fluxo.js       validação, regra de idade e resumo da revisão (testados em test/)
 js/app.js         etapas, respostas em memória, navegação e limparTudo()
+sw.js             service worker: guarda os arquivos do site para funcionar sem internet
 fontes/  img/     fontes (OFL), logo e texturas da marca
 docs/             guia de design e branding
 specs/            spec, plano e tarefas (Spec Kit)

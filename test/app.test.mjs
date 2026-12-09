@@ -20,7 +20,7 @@ function arquivosDoApp(dir = RAIZ, exts = ['.html', '.css', '.js']) {
 const ler = (caminho) => readFileSync(caminho, 'utf8');
 
 // Constituição: nada é guardado e nada sai pela rede depois do carregamento.
-// shortcut: um service worker da issue #13 que chame fetch() vai precisar entrar como exceção aqui.
+// Exceção: o service worker (sw.js, issue #13) usa fetch() para atualizar o cache dos arquivos do site.
 const PROIBIDO = [
   ['localStorage', /\blocalStorage\b/],
   ['sessionStorage', /\bsessionStorage\b/],
@@ -38,6 +38,7 @@ test('regras: o app não guarda respostas nem usa rede ou console', () => {
   for (const arquivo of arquivosDoApp(RAIZ, ['.html', '.js'])) {
     const texto = ler(arquivo);
     for (const [nome, padrao] of PROIBIDO) {
+      if (nome === 'fetch' && relative(RAIZ, arquivo) === 'sw.js') continue;
       assert.doesNotMatch(texto, padrao, `${relative(RAIZ, arquivo)} usa ${nome}`);
     }
   }
@@ -91,4 +92,25 @@ test('regras: sair da página e voltar pelo cache do navegador apagam as respost
   assert.match(limpar, /respostas = \{\};/);
   assert.match(limpar, /cenario = null;/);
   assert.doesNotMatch(limpar, /addEventListener/, 'os ouvintes da página ficam fora de limparTudo');
+});
+
+test('regras: o service worker guarda todos os arquivos que o app usa (#13)', () => {
+  const lista = [...ler(join(RAIZ, 'sw.js')).match(/const ARQUIVOS = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  for (const arquivo of lista) assert.ok(existsSync(join(RAIZ, arquivo)), `sw.js lista ${arquivo}, que não existe`);
+
+  // O que o app carrega: src/href do index.html, url() dos CSS e caminhos img/... dos scripts.
+  const usados = new Set();
+  for (const [, alvo] of ler(INDEX).matchAll(/(?:src|href)=["']([^"'#]+)["']/g)) usados.add(alvo);
+  for (const css of arquivosDoApp(RAIZ, ['.css'])) {
+    for (const [, alvo] of ler(css).matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
+      if (!alvo.startsWith('data:')) usados.add(relative(RAIZ, resolve(dirname(css), alvo)));
+    }
+  }
+  // Nos scripts, caminhos montados com o símbolo ou o cenário valem para cada variação.
+  const VARIACOES = { simbolo: ['ultramar', 'papel', 'tinta'], cenario: ['verde', 'amarelo', 'vermelho'] };
+  for (const [alvo] of ler(join(RAIZ, 'js/app.js')).matchAll(/img\/[\w\-/]*(?:\$\{\w+\})?[\w\-/]*\.(?:svg|png)/g)) {
+    const variavel = alvo.match(/\$\{(\w+)\}/)?.[1];
+    for (const v of variavel ? VARIACOES[variavel] : [alvo]) usados.add(variavel ? alvo.replace(`\${${variavel}}`, v) : v);
+  }
+  for (const usado of usados) assert.ok(lista.includes(usado), `${usado} falta na lista do sw.js`);
 });
