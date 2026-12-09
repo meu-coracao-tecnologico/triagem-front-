@@ -1,0 +1,380 @@
+/*
+ * Base, componentes e moldura das telas. Valores sempre pelos tokens de css/tokens.css.
+ * Guia: docs/guia-de-design.md, seções 2, 6 e 7.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--cor-tinta);
+  background: var(--cor-papel);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Faixa de teste em caixa-alta, presa no topo (o texto fica legível para o leitor de tela) */
+.faixa-teste {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--esp-2);
+  background: var(--cor-tinta);
+  color: var(--cor-papel);
+  font-family: var(--fonte-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tela {
+  max-width: var(--largura-max);
+  padding: var(--esp-3) var(--esp-2);
+}
+
+h1 {
+  margin: 0 0 var(--esp-1);
+  font-family: var(--fonte-nome);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+
+.mono {
+  font-family: var(--fonte-mono);
+}
+
+a {
+  color: var(--cor-marca);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-marca);
+  outline-offset: 2px;
+}
+
+/* Botões: 56px, raio 4px, hover por inversão de cor em 120ms, sem scale */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-height: var(--botao);
+  padding: 0 var(--esp-2);
+  border: var(--borda) solid transparent;
+  border-radius: var(--raio);
+  font: 700 17px/1.2 var(--fonte-texto);
+  cursor: pointer;
+  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao);
+}
+.botao-principal {
+  background: var(--cor-marca);
+  border-color: var(--cor-marca);
+  color: var(--cor-papel);
+}
+.botao-principal:hover {
+  background: var(--cor-papel);
+  color: var(--cor-marca);
+}
+.botao-secundario {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+.botao-secundario:hover {
+  background: var(--cor-tinta);
+  border-color: var(--cor-tinta);
+  color: var(--cor-papel);
+}
+.botao-escuro {
+  background: var(--cor-tinta);
+  border-color: var(--cor-tinta);
+  color: var(--cor-papel);
+}
+.botao-escuro:hover {
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+}
+
+/* Perguntas */
+.pergunta {
+  margin: var(--esp-3) 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.pergunta-texto {
+  display: block;
+  padding: 0;
+  margin-bottom: var(--esp-1);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+/* Opções: radio escondido, rótulo de 48px; marcada inverte para ultramar */
+.opcoes {
+  display: flex;
+  gap: var(--esp-1);
+}
+.opcoes-coluna {
+  flex-direction: column;
+}
+.opcao {
+  flex: 1;
+  position: relative;
+}
+.opcao input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.opcao span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alvo);
+  padding: 0 var(--esp-1);
+  border: var(--borda) solid var(--cor-tinta);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao);
+}
+.opcoes-coluna .opcao span {
+  justify-content: flex-start;
+  padding: 0 var(--esp-2);
+  text-align: left;
+}
+.opcao span:hover {
+  border-color: var(--cor-marca);
+}
+.opcao input:checked + span {
+  background: var(--cor-marca);
+  border-color: var(--cor-marca);
+  color: var(--cor-papel);
+  font-weight: 700;
+}
+.opcao input:focus-visible + span {
+  outline: 2px solid var(--cor-marca);
+  outline-offset: 2px;
+}
+
+/* Campo de número: 56px, número em mono 22px */
+.campo-numero {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  min-height: var(--botao);
+  padding: 0 var(--esp-2);
+  border: var(--borda) solid var(--cor-tinta);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+}
+.campo-numero:focus-within {
+  outline: 2px solid var(--cor-marca);
+  outline-offset: 2px;
+}
+.campo-numero input {
+  width: 4ch;
+  min-height: var(--alvo);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 400 22px var(--fonte-mono);
+}
+.campo-numero input:focus-visible {
+  outline: none; /* o contorno fica na caixa inteira (focus-within) */
+}
+.campo-unidade {
+  font-size: 15px;
+  color: var(--cor-tinta-2);
+}
+
+/* Erro: só depois de tocar em Continuar; negrito com "!" em tinta, sem vermelho */
+.erro {
+  display: flex;
+  gap: var(--esp-1);
+  align-items: baseline;
+  margin: var(--esp-1) 0 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+.erro::before {
+  content: '!';
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--cor-tinta);
+  color: var(--cor-papel);
+  font: 700 13px var(--fonte-mono);
+}
+.com-erro .opcao span,
+.com-erro .campo-numero {
+  border-width: 2px;
+}
+
+/* Moldura das telas internas (guia, seção 6) */
+.moldura {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--largura-max);
+  min-height: calc(100dvh - 28px);
+}
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--esp-2) var(--esp-2) var(--esp-1);
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  font: 900 16px/1 var(--fonte-nome);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.marca-simbolo {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.cabecalho .mono {
+  font-size: 12px;
+}
+.progresso {
+  display: flex;
+  gap: 4px;
+  padding: 0 var(--esp-2);
+}
+.progresso i {
+  flex: 1;
+  height: 4px;
+  background: var(--cor-linha);
+}
+.progresso i.feito {
+  background: var(--cor-tinta);
+}
+.progresso i.atual {
+  background: var(--cor-marca);
+}
+.corpo {
+  flex: 1;
+  padding: var(--esp-3) var(--esp-2) var(--esp-6);
+}
+.corpo h1 {
+  margin: 0;
+  outline: none;
+}
+.apoio {
+  margin: var(--esp-1) 0 0;
+  color: var(--cor-tinta-2);
+}
+.rodape {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--esp-1);
+  padding: var(--esp-2);
+  border-top: var(--borda) solid var(--cor-linha);
+  background: var(--cor-papel);
+}
+.rodape .botao-principal,
+.rodape .botao-escuro {
+  flex: 1;
+}
+
+/* Cancelar: secundário, perde contraste, não ganha tamanho */
+.cancelar {
+  display: block;
+  min-height: var(--alvo);
+  margin-top: var(--esp-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cor-tinta-2);
+  font: 400 15px var(--fonte-texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--transicao);
+}
+.cancelar:hover {
+  color: var(--cor-tinta);
+}
+
+.orientacao {
+  margin: var(--esp-2) 0 0;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+/* Triagem encerrada: texto centralizado na tela (exceção aprovada no guia, seção 7) */
+.encerrado .corpo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: var(--esp-3);
+  padding-right: var(--esp-3);
+  text-align: center;
+}
+.encerrado .apoio {
+  margin-top: var(--esp-2);
+}
+.encerrado .apoio .mono {
+  color: var(--cor-tinta);
+}
+
+/* Perguntas que dependem do "Sim": traço ultramar de 2px à esquerda (guia, seção 7) */
+.condicional {
+  margin-top: var(--esp-2);
+  padding-left: var(--esp-2);
+  border-left: 2px solid var(--cor-marca);
+}
+.condicional .pergunta:first-child {
+  margin-top: 0;
+}
+.pergunta-apoio {
+  margin: 0 0 var(--esp-1);
+  font-size: 15px;
+  color: var(--cor-tinta-2);
+}
+.campo-texto {
+  width: 100%;
+  min-height: var(--botao);
+  padding: 0 var(--esp-2);
+  border: var(--borda) solid var(--cor-tinta);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  color: inherit;
+  font: 400 17px var(--fonte-texto);
+}
+
