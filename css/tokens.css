@@ -1,0 +1,102 @@
+/*
+ * Tokens de design: Meu Coração é Tecnológico
+ * Fonte: docs/guia-de-design.md. Mude um valor aqui, nunca direto nas telas.
+ */
+
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('../fontes/big-shoulders-display-latin-900-normal.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../fontes/instrument-serif-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../fontes/atkinson-hyperlegible-next-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../fontes/atkinson-hyperlegible-next-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Mono';
+  src: url('../fontes/atkinson-hyperlegible-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Mono';
+  src: url('../fontes/atkinson-hyperlegible-mono-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Cores (seção 3 do guia) */
+  --cor-papel: #f4f2ed;
+  --cor-tinta: #111111;
+  --cor-tinta-2: #55524c;
+  --cor-linha: #bdb8ae;
+  --cor-marca: #2b35c8;      /* ultramar */
+  --cor-marca-claro: #e4e6fa;
+  /* Cores de cenário: só na revisão e no resultado */
+  --cor-verde: #1c6b3c;
+  --cor-amarelo: #f0c419;
+  --cor-vermelho: #b3261e;
+
+  /* Fontes (seção 4) */
+  --fonte-nome: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --fonte-frase: 'Instrument Serif', Georgia, serif;
+  --fonte-texto: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-mono: 'Atkinson Hyperlegible Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Espaço e forma (seções 2 e 6) */
+  --esp-1: 8px;
+  --esp-2: 16px;
+  --esp-3: 24px;
+  --esp-6: 48px;
+  --esp-12: 96px;
+  --raio: 4px;
+  --borda: 1px;
+  --alvo: 48px;
+  --botao: 56px;
+  --largura-max: 560px;
+
+  /* Motion (seção 8): stop motion a 12 quadros por segundo */
+  --transicao: 120ms ease-out;
+  --quadro: 83ms;
+  --dur-encher: 1100ms;
+  --dur-expandir: 500ms;
+  --dur-rasgo: 750ms;
+  --dur-loop-capa: 2000ms;
+  --ease-puxar: cubic-bezier(0.55, 0, 1, 0.45); /* acelera, como papel puxado */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-encher: 0ms;
+    --dur-expandir: 0ms;
+    --dur-rasgo: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
