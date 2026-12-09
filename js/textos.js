@@ -64,3 +64,9 @@ const PERGUNTAS_DOR = [
 /** Irradiação (seções 1.2 e 3.2): com "Sim", pergunta o local (opcional). */
 const PERGUNTA_IRRADIACAO = 'A dor se espalha para outra região?';
 const PERGUNTA_LOCAL = 'Para onde a dor se espalha?';
+
+/** Etapa 4: fatores de risco (seções 1.2 e 3.2), cada um com Sim / Não / Não sei. */
+const PERGUNTAS_FATORES = [
+  ['hipertensao', 'Você tem pressão alta (hipertensão)?'],
+  ['diabetes', 'Você tem diabetes?'],
+];
