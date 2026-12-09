@@ -3,13 +3,13 @@
 Formato: `[ID] [P?] Descrição (issue)`. Marque `[x]` só depois de verificar.
 
 - [ ] T001 Aprovar o escopo v3.0 com o docente (#1)
-- [ ] T002 `index.html`, `css/estilo.css`, `js/app.js` e tokens do guia de design em `docs/` (#2)
+- [ ] T002 `index.html`, `css/estilo.css`, `js/app.js`, guia `docs/guia-de-design.md` e tokens em `css/tokens.css` (#2, PR #17)
 - [ ] T003 [P] Tela inicial (#3)
 - [ ] T004 [P] Perfil com encerramento para menores de 18 (#4)
 - [ ] T005 Sinais e sintomas com as perguntas condicionais da dor (#5)
 - [ ] T006 [P] Fatores de risco (#6)
-- [ ] T007 Revisão com resumo, edição e cenários manuais (#7)
-- [ ] T008 Telas de resultado verde, amarelo e vermelho (#8)
+- [ ] T007 Revisão com resumo, edição e cenários manuais; botões de cenário inteiros na cor (#7)
+- [ ] T008 Telas de resultado verde, amarelo e vermelho, ocupando a tela inteira na cor do cenário (#8)
 - [ ] T009 Descarte das respostas em todos os caminhos de saída (#9)
 - [ ] T010 [P] Checklist LGPD e plano de testes (#10)
 - [ ] T011 [P] Testes em 3 modelos de celular (#11)
@@ -18,5 +18,7 @@ Formato: `[ID] [P?] Descrição (issue)`. Marque `[x]` só depois de verificar.
 - [ ] T014 Documentação de limitações e riscos (#14)
 - [ ] T015 Relatório final e termo de encerramento (#15)
 - [ ] T016 Ensaio geral e apresentação (#16)
+
+Animações e layout seguem as seções 7 e 8 do guia: stop motion a 12 quadros por segundo, nada se mexe com movimento reduzido, e a tela "Triagem encerrada" tem o texto centralizado.
 
 Dependências: T002 antes das telas. T007 antes de T008. T008 e T009 antes de T010 a T012.
