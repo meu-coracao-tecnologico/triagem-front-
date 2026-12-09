@@ -7,9 +7,11 @@ Front da versão original (plano B): HTML, CSS e JavaScript puros, tudo no naveg
 ## Comandos de verificação
 
 ```bash
-npx serve .   # ou abra index.html direto no navegador
+node --test                           # regras (sem storage, sem rede) e smoke do index.html
+node --test --test-name-pattern=smoke # só o smoke
+npx serve .                           # ou abra index.html direto no navegador
 ```
-Sem build e sem testes automatizados: verifique percorrendo o fluxo no modo celular (320px) das ferramentas do navegador.
+Sem build e sem dependência: os testes usam só o Node 22. O CI roda `node --test` a cada push na `main` e em todo PR. Depois, percorra o fluxo no modo celular (320px) das ferramentas do navegador.
 
 ## Armadilhas
 
