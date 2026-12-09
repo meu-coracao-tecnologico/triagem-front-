@@ -68,6 +68,19 @@ function pergunta(campo, texto, opcoes, empilhar = false) {
     </fieldset>`;
 }
 
+/** Número inteiro em fonte mono (idade). type="text" com teclado numérico evita "e", vírgula e rolagem do type="number". */
+function campoNumero(campo, texto, unidade) {
+  return `
+    <div class="pergunta" data-campo="${campo}">
+      <label for="${campo}" class="pergunta-texto">${texto}</label>
+      <div class="campo-numero">
+        <input id="${campo}" name="${campo}" type="text" inputmode="numeric" autocomplete="off" maxlength="3" />
+        <span class="campo-unidade">${unidade}</span>
+      </div>
+      <p class="erro" id="${campo}-erro" hidden></p>
+    </div>`;
+}
+
 /** Lugar de uma tela que ainda não existe. Sai quando a issue da tela for resolvida. */
 function emConstrucao(titulo, issue) {
   return () =>
@@ -123,9 +136,34 @@ function iniciar(botaoIniciar) {
   }, 2 * QUADRO);
 }
 
+/** Etapa 2: idade e sexo, os dois obrigatórios. */
+function perfil() {
+  return moldura({
+    numero: NUMERO.perfil,
+    titulo: 'Sobre você',
+    apoio: 'Duas perguntas rápidas. Nada fica salvo.',
+    cancelar: true,
+    corpo: campoNumero('idade', 'Qual a sua idade?', 'anos') + pergunta('sexo', 'Sexo', SEXO, true),
+  });
+}
+
+/** Menor de 18 anos: a triagem para sem nível (regra 3.5.1). Texto centralizado, exceção aprovada no guia. */
+function encerrado() {
+  return moldura({
+    numero: NUMERO.encerrado,
+    classe: 'encerrado',
+    titulo: 'Triagem encerrada',
+    corpo: `
+      <p class="orientacao">Esta triagem é para pessoas com 18 anos ou mais.</p>
+      <p class="apoio">Nenhum nível de alerta foi gerado e as respostas foram apagadas. Se estiver sentindo dor no peito agora, procure atendimento ou ligue <strong class="mono">192</strong>.</p>`,
+    rodape: botao('Voltar ao início', 'limpar', 'escuro'),
+  });
+}
+
 const TELAS = {
   inicio: () => `<div class="capa-caixa">${capa()}</div>`,
-  perfil: emConstrucao('Sobre você', 4),
+  perfil,
+  encerrado,
   sintomas: emConstrucao('Como você está agora', 5),
   fatores: emConstrucao('Fatores de risco', 6),
   revisao: emConstrucao('Confira', 7),
@@ -133,7 +171,7 @@ const TELAS = {
 };
 
 /** Validação de cada etapa: devolve { campo: mensagem }. Etapa sem entrada não tem campo obrigatório. */
-const ERROS = {};
+const ERROS = { perfil: errosPerfil };
 
 /* ---------- Estado → tela ---------- */
 
@@ -195,11 +233,31 @@ function continuar() {
     app.querySelector('.com-erro input')?.focus();
     return;
   }
+  if (etapa === 'perfil' && menorDeIdade(respostas)) {
+    respostas = {};
+    return ir('encerrado');
+  }
   ir(ORDEM[ORDEM.indexOf(etapa) + 1] ?? 'inicio');
 }
 
 /** Ações dos botões, pelo data-acao. */
 const ACOES = { iniciar, voltar, continuar, limpar: limparTudo };
+
+/** Guarda a resposta em memória e ajusta a tela. */
+function responder(mudanca) {
+  Object.assign(respostas, mudanca);
+  sincronizar();
+}
+
+// Campos de texto: a cada tecla. A idade fica só com dígitos.
+app.addEventListener('input', ({ target }) => {
+  if (!target.name || target.type === 'radio') return;
+  responder({ [target.name]: target.name === 'idade' ? soDigitos(target.value) : target.value || undefined });
+});
+
+app.addEventListener('change', ({ target }) => {
+  if (target.type === 'radio') responder({ [target.name]: target.value });
+});
 
 app.addEventListener('click', (e) => {
   const alvo = e.target.closest('[data-acao]');
