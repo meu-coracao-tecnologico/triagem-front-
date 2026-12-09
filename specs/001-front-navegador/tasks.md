@@ -8,7 +8,7 @@ Formato: `[ID] [P?] Descrição (issue)`. Marque `[x]` só depois de verificar.
 - [x] T004 [P] Perfil com encerramento para menores de 18 (#4)
 - [x] T005 Sinais e sintomas com as perguntas condicionais da dor (#5)
 - [x] T006 [P] Fatores de risco (#6)
-- [ ] T007 Revisão com resumo, edição e cenários manuais; botões de cenário inteiros na cor (#7)
+- [x] T007 Revisão com resumo, edição e cenários manuais; botões de cenário inteiros na cor (#7)
 - [ ] T008 Telas de resultado verde, amarelo e vermelho, ocupando a tela inteira na cor do cenário (#8)
 - [ ] T009 Descarte das respostas em todos os caminhos de saída (#9)
 - [ ] T010 [P] Checklist LGPD e plano de testes (#10)

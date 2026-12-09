@@ -70,3 +70,30 @@ const PERGUNTAS_FATORES = [
   ['hipertensao', 'Você tem pressão alta (hipertensão)?'],
   ['diabetes', 'Você tem diabetes?'],
 ];
+
+/** Rótulos curtos do resumo na revisão (etapa 5). */
+const ROTULOS = {
+  idade: 'Idade',
+  sexo: 'Sexo',
+  dorNoPeito: 'Dor no peito',
+  dorAtual: 'Dor neste momento',
+  tempoDor: 'Começou há',
+  intensidade: 'Intensidade',
+  inicioRepentino: 'Começou de repente',
+  irradiacao: 'Espalha para outra região',
+  localIrradiacao: 'Para onde',
+  faltaDeAr: 'Falta de ar',
+  suorFrio: 'Suor frio',
+  tontura: 'Tontura',
+  palpitacoes: 'Palpitações',
+  desmaio: 'Desmaio ou perda de consciência',
+  hipertensao: 'Pressão alta',
+  diabetes: 'Diabetes',
+};
+
+/** Cenários demonstrativos (seção 1.2, etapa 5), escolhidos à mão. A cor nunca fala sozinha: o nome sempre aparece. */
+const CENARIOS = [
+  ['verde', 'Orientação preventiva'],
+  ['amarelo', 'Avaliação não emergencial'],
+  ['vermelho', 'Atendimento imediato'],
+];

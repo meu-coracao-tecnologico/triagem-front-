@@ -59,3 +59,11 @@ test('fatores: hipertensão e diabetes são obrigatórias; "Não sei" vale como 
   assert.deepEqual(Object.keys(g('errosFatores')({})), ['hipertensao', 'diabetes']);
   assert.deepEqual(g('errosFatores')({ hipertensao: 'naosabe', diabetes: 'nao' }), {});
 });
+
+test('revisão: resumo em três blocos, só com o que foi respondido, nas palavras das opções', () => {
+  const blocos = g('resumo')({ idade: 52, sexo: 'feminino', dorNoPeito: 'sim', tempoDor: '15oumais', localIrradiacao: 'braço', hipertensao: 'naosabe' });
+  assert.deepEqual(blocos.map((b) => [b.titulo, b.etapa]), [['Perfil', 'perfil'], ['Sinais e sintomas', 'sintomas'], ['Fatores de risco', 'fatores']]);
+  assert.deepEqual(blocos[0].linhas, [['Idade', '52 anos', 'idade'], ['Sexo', 'Feminino', 'sexo']]);
+  assert.deepEqual(blocos[1].linhas, [['Dor no peito', 'Sim', 'dorNoPeito'], ['Começou há', '15 minutos ou mais', 'tempoDor'], ['Para onde', 'braço', 'localIrradiacao']]);
+  assert.deepEqual(blocos[2].linhas, [['Pressão alta', 'Não sei', 'hipertensao']]);
+});
