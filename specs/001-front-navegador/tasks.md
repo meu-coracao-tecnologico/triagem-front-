@@ -5,7 +5,7 @@ Formato: `[ID] [P?] Descrição (issue)`. Marque `[x]` só depois de verificar.
 - [ ] T001 Aprovar o escopo v3.0 com o docente (#1)
 - [x] T002 `index.html`, `css/estilo.css`, `js/app.js`, guia `docs/guia-de-design.md` e tokens em `css/tokens.css` (#2)
 - [x] T003 [P] Tela inicial (#3)
-- [ ] T004 [P] Perfil com encerramento para menores de 18 (#4)
+- [x] T004 [P] Perfil com encerramento para menores de 18 (#4)
 - [ ] T005 Sinais e sintomas com as perguntas condicionais da dor (#5)
 - [ ] T006 [P] Fatores de risco (#6)
 - [ ] T007 Revisão com resumo, edição e cenários manuais; botões de cenário inteiros na cor (#7)

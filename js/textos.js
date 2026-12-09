@@ -17,3 +17,10 @@ const MSG = {
   idade: 'Informe a sua idade para continuar.',
   cenario: 'Escolha um cenário para continuar.',
 };
+
+/** Lista provisória: a Fase 2 diz só "opções disponíveis no formulário"; a equipe fecha na issue #6 do triagem-front-api. */
+const SEXO = [
+  ['feminino', 'Feminino'],
+  ['masculino', 'Masculino'],
+  ['prefiro-nao-informar', 'Prefiro não informar'],
+];
