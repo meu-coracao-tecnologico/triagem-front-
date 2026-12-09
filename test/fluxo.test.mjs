@@ -60,6 +60,10 @@ test('fatores: hipertensão e diabetes são obrigatórias; "Não sei" vale como 
   assert.deepEqual(g('errosFatores')({ hipertensao: 'naosabe', diabetes: 'nao' }), {});
 });
 
+test('perfil: opções de sexo Masculino, Feminino e Prefiro não dizer, nessa ordem', () => {
+  assert.deepEqual(g('(() => SEXO.map(([, rotulo]) => rotulo))')(), ['Masculino', 'Feminino', 'Prefiro não dizer']);
+});
+
 test('revisão: resumo em três blocos, só com o que foi respondido, nas palavras das opções', () => {
   const blocos = g('resumo')({ idade: 52, sexo: 'feminino', dorNoPeito: 'sim', tempoDor: '15oumais', localIrradiacao: 'braço', hipertensao: 'naosabe' });
   assert.deepEqual(blocos.map((b) => [b.titulo, b.etapa]), [['Perfil', 'perfil'], ['Sinais e sintomas', 'sintomas'], ['Fatores de risco', 'fatores']]);

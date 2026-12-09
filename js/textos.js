@@ -18,11 +18,11 @@ const MSG = {
   cenario: 'Escolha um cenário para continuar.',
 };
 
-/** Lista provisória: a Fase 2 diz só "opções disponíveis no formulário"; a equipe fecha na issue #6 do triagem-front-api. */
+/** A Fase 2 diz só "opções disponíveis no formulário"; lista decidida pela equipe em 09/12/2026 (issue #6 do triagem-front-api). */
 const SEXO = [
-  ['feminino', 'Feminino'],
   ['masculino', 'Masculino'],
-  ['prefiro-nao-informar', 'Prefiro não informar'],
+  ['feminino', 'Feminino'],
+  ['prefiro-nao-dizer', 'Prefiro não dizer'],
 ];
 
 /** Etapa 3: perguntas gerais de sinais e sintomas (seção 3.2). */
