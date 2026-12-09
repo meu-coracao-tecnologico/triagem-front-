@@ -81,6 +81,16 @@ function campoNumero(campo, texto, unidade) {
     </div>`;
 }
 
+/** Texto curto e opcional. autocomplete desligado: o navegador não guarda o que foi digitado. */
+function campoTexto(campo, texto, apoio) {
+  return `
+    <div class="pergunta">
+      <label for="${campo}" class="pergunta-texto">${texto}</label>
+      <p id="${campo}-apoio" class="pergunta-apoio">${apoio}</p>
+      <input id="${campo}" name="${campo}" class="campo-texto" type="text" autocomplete="off" maxlength="60" aria-describedby="${campo}-apoio" />
+    </div>`;
+}
+
 /** Lugar de uma tela que ainda não existe. Sai quando a issue da tela for resolvida. */
 function emConstrucao(titulo, issue) {
   return () =>
@@ -160,18 +170,37 @@ function encerrado() {
   });
 }
 
+/** Etapa 3: sinais e sintomas (Fase 2, seções 3.2 e 3.3). As perguntas da dor só aparecem com "Sim". */
+function sintomas() {
+  const dor = PERGUNTAS_DOR.map(([campo, texto, opcoes]) => pergunta(campo, texto, opcoes, campo === 'tempoDor' || campo === 'intensidade')).join('');
+  return moldura({
+    numero: NUMERO.sintomas,
+    titulo: 'Como você está agora',
+    cancelar: true,
+    corpo: `
+      ${pergunta('dorNoPeito', PERGUNTA_DOR, SIM_NAO)}
+      <div class="condicional" data-se="dorNoPeito">
+        ${dor}
+        ${pergunta('irradiacao', PERGUNTA_IRRADIACAO, SIM_NAO)}
+        <div data-se="irradiacao">${campoTexto('localIrradiacao', PERGUNTA_LOCAL, 'Opcional.')}</div>
+      </div>
+      ${PERGUNTAS_GERAIS.map(([campo, texto]) => pergunta(campo, texto, SIM_NAO)).join('')}
+      ${pergunta('desmaio', PERGUNTA_DESMAIO, SIM_NAO_NAOSEI)}`,
+  });
+}
+
 const TELAS = {
   inicio: () => `<div class="capa-caixa">${capa()}</div>`,
   perfil,
   encerrado,
-  sintomas: emConstrucao('Como você está agora', 5),
+  sintomas,
   fatores: emConstrucao('Fatores de risco', 6),
   revisao: emConstrucao('Confira', 7),
   resultado: emConstrucao('Resultado', 8),
 };
 
 /** Validação de cada etapa: devolve { campo: mensagem }. Etapa sem entrada não tem campo obrigatório. */
-const ERROS = { perfil: errosPerfil };
+const ERROS = { perfil: errosPerfil, sintomas: errosSintomas };
 
 /* ---------- Estado → tela ---------- */
 
@@ -256,7 +285,9 @@ app.addEventListener('input', ({ target }) => {
 });
 
 app.addEventListener('change', ({ target }) => {
-  if (target.type === 'radio') responder({ [target.name]: target.value });
+  if (target.type !== 'radio') return;
+  const { name, value } = target;
+  responder(name === 'dorNoPeito' || name === 'irradiacao' ? mudancaDor(name, value) : { [name]: value });
 });
 
 app.addEventListener('click', (e) => {

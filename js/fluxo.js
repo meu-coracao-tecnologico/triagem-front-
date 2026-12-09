@@ -20,3 +20,23 @@ function errosPerfil(r) {
 
 /** Regra 3.5.1: a triagem é só para 18 anos ou mais. */
 const menorDeIdade = (r) => r.idade !== undefined && r.idade < 18;
+
+/** Perguntas da dor (seção 3.3 e irradiação): só existem com dor no peito (regra 3.5.3). */
+const CAMPOS_DOR = ['dorAtual', 'tempoDor', 'intensidade', 'inicioRepentino', 'irradiacao'];
+
+/** Etapa 3: perguntas gerais sempre; as da dor só com dor no peito. O local da irradiação é opcional. */
+function errosSintomas(r) {
+  const erros = {};
+  if (!r.dorNoPeito) erros.dorNoPeito = MSG.responda;
+  if (r.dorNoPeito === 'sim') for (const campo of CAMPOS_DOR) if (!r[campo]) erros[campo] = MSG.responda;
+  for (const campo of ['faltaDeAr', 'suorFrio', 'tontura', 'palpitacoes', 'desmaio']) if (!r[campo]) erros[campo] = MSG.responda;
+  return erros;
+}
+
+/** Resposta de dor no peito ou irradiação. "Não" apaga as respostas que dependiam do "Sim". */
+function mudancaDor(campo, valor) {
+  if (valor === 'sim') return { [campo]: valor };
+  if (campo === 'irradiacao') return { irradiacao: valor, localIrradiacao: undefined };
+  const apagar = Object.fromEntries(CAMPOS_DOR.map((c) => [c, undefined]));
+  return { ...apagar, dorNoPeito: valor, localIrradiacao: undefined };
+}

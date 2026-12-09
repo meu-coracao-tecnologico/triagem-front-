@@ -31,3 +31,26 @@ test('perfil: idade fica só com dígitos, até 3', () => {
   assert.equal(g('soDigitos')('1234'), 123);
   assert.equal(g('soDigitos')('abc'), undefined);
 });
+
+const GERAIS = { faltaDeAr: 'nao', suorFrio: 'nao', tontura: 'nao', palpitacoes: 'nao', desmaio: 'nao' };
+
+test('sintomas: sem dor no peito, só as perguntas gerais são obrigatórias', () => {
+  assert.deepEqual(Object.keys(g('errosSintomas')({})), ['dorNoPeito', 'faltaDeAr', 'suorFrio', 'tontura', 'palpitacoes', 'desmaio']);
+  assert.deepEqual(g('errosSintomas')({ dorNoPeito: 'nao', ...GERAIS }), {});
+});
+
+test('sintomas: com dor no peito, as perguntas da dor e a irradiação ficam obrigatórias; o local não', () => {
+  assert.deepEqual(Object.keys(g('errosSintomas')({ dorNoPeito: 'sim', ...GERAIS })), ['dorAtual', 'tempoDor', 'intensidade', 'inicioRepentino', 'irradiacao']);
+  const completo = { dorNoPeito: 'sim', dorAtual: 'sim', tempoDor: 'menos15', intensidade: 'leve', inicioRepentino: 'nao', irradiacao: 'sim', ...GERAIS };
+  assert.deepEqual(g('errosSintomas')(completo), {});
+});
+
+test('sintomas: mudar dor no peito para Não apaga as respostas complementares', () => {
+  const m = vm.runInContext("mudancaDor('dorNoPeito', 'nao')", contexto);
+  assert.equal(m.dorNoPeito, 'nao');
+  for (const campo of ['dorAtual', 'tempoDor', 'intensidade', 'inicioRepentino', 'irradiacao', 'localIrradiacao']) {
+    assert.ok(campo in m && m[campo] === undefined, `${campo} não foi apagado`);
+  }
+  const i = vm.runInContext("mudancaDor('irradiacao', 'nao')", contexto);
+  assert.ok('localIrradiacao' in i && i.localIrradiacao === undefined);
+});

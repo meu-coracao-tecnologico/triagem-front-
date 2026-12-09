@@ -359,7 +359,7 @@ a {
   padding-left: var(--esp-2);
   border-left: 2px solid var(--cor-marca);
 }
-.condicional .pergunta:first-child {
+.condicional > .pergunta:first-child {
   margin-top: 0;
 }
 .pergunta-apoio {
