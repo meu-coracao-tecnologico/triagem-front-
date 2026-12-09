@@ -47,3 +47,32 @@ function errosFatores(r) {
   for (const campo of ['hipertensao', 'diabetes']) if (!r[campo]) erros[campo] = MSG.responda;
   return erros;
 }
+
+/**
+ * Resumo da revisão em três blocos (perfil, sinais e sintomas, fatores de risco),
+ * só com o que foi respondido. Cada linha: [rótulo, resposta como foi mostrada, campo].
+ */
+function resumo(r) {
+  const opcoes = {
+    sexo: SEXO,
+    dorNoPeito: SIM_NAO,
+    ...Object.fromEntries(PERGUNTAS_DOR.map(([campo, , lista]) => [campo, lista])),
+    irradiacao: SIM_NAO,
+    ...Object.fromEntries(PERGUNTAS_GERAIS.map(([campo]) => [campo, SIM_NAO])),
+    desmaio: SIM_NAO_NAOSEI,
+    hipertensao: SIM_NAO_NAOSEI,
+    diabetes: SIM_NAO_NAOSEI,
+  };
+  const linha = (campo) => {
+    const valor = r[campo];
+    if (valor === undefined) return [];
+    const texto = campo === 'idade' ? `${valor} anos` : opcoes[campo] ? opcoes[campo].find(([v]) => v === valor)[1] : valor;
+    return [[ROTULOS[campo], texto, campo]];
+  };
+  const blocos = [
+    ['Perfil', 'perfil', ['idade', 'sexo']],
+    ['Sinais e sintomas', 'sintomas', ['dorNoPeito', ...CAMPOS_DOR, 'localIrradiacao', ...PERGUNTAS_GERAIS.map(([c]) => c), 'desmaio']],
+    ['Fatores de risco', 'fatores', ['hipertensao', 'diabetes']],
+  ];
+  return blocos.map(([titulo, etapa, campos]) => ({ titulo, etapa, linhas: campos.flatMap(linha) }));
+}

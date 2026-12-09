@@ -21,6 +21,9 @@ let tentou = false;
 
 const movimentoReduzido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Texto digitado pela pessoa (o local da dor) nunca entra cru no HTML. */
+const esc = (texto) => String(texto).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 /* ---------- Peças das telas (guia, seções 6 e 7) ---------- */
 
 function botao(texto, acao, variante = 'principal') {
@@ -200,18 +203,70 @@ function fatores() {
   });
 }
 
+/**
+ * Etapa 5: resumo com Editar em cada bloco e os três cenários escolhidos à mão.
+ * O cenário não depende das respostas (Fase 2, seções 1.2 e 1.4).
+ */
+function revisao() {
+  const blocos = resumo(respostas)
+    .map(
+      ({ titulo, etapa: alvo, linhas }) => `
+      <section class="resumo">
+        <div class="resumo-topo">
+          <h2 class="rotulo-secao">${titulo}</h2>
+          <button type="button" class="editar" data-acao="editar" data-etapa="${alvo}" aria-label="Editar ${titulo.toLowerCase()}">Editar</button>
+        </div>
+        <dl>${linhas.map(([rotulo, texto, campo]) => `<div><dt>${rotulo}</dt><dd${campo === 'idade' ? ' class="mono"' : ''}>${esc(texto)}</dd></div>`).join('')}</dl>
+      </section>`,
+    )
+    .join('');
+  const cenarios = CENARIOS.map(
+    ([valor, titulo]) => `
+      <label class="cenario cenario-${valor}">
+        <input type="radio" name="cenario" value="${valor}" />
+        <span><b>${titulo}</b><span class="cenario-nome">${valor}</span><span class="cenario-escolhido">Escolhido</span></span>
+      </label>`,
+  ).join('');
+  return moldura({
+    numero: NUMERO.revisao,
+    titulo: 'Confira',
+    apoio: 'Toque em Editar para corrigir uma resposta.',
+    cancelar: true,
+    corpo: `
+      ${blocos}
+      <fieldset class="pergunta cenarios" data-campo="cenario">
+        <legend class="rotulo-secao">Cenário para demonstrar</legend>
+        <p class="pergunta-apoio">Escolha manual para a demonstração. Não é uma classificação das suas respostas.</p>
+        <div class="opcoes opcoes-coluna">${cenarios}</div>
+        <p class="erro" id="cenario-erro" hidden></p>
+      </fieldset>`,
+    rodape: rodapePadrao('Ver cenário'),
+  });
+}
+
+/**
+ * Revisão → resultado. Ao escolher o cenário, as respostas são descartadas (Fase 2, seção 1.3).
+ * "Ver cenário" inverte por 2 quadros antes de seguir (guia, seção 8).
+ */
+function verCenario(botaoVer) {
+  respostas = {};
+  if (movimentoReduzido()) return ir('resultado');
+  botaoVer.classList.add('pressionado');
+  setTimeout(() => ir('resultado'), 2 * QUADRO);
+}
+
 const TELAS = {
   inicio: () => `<div class="capa-caixa">${capa()}</div>`,
   perfil,
   encerrado,
   sintomas,
   fatores,
-  revisao: emConstrucao('Confira', 7),
+  revisao,
   resultado: emConstrucao('Resultado', 8),
 };
 
 /** Validação de cada etapa: devolve { campo: mensagem }. Etapa sem entrada não tem campo obrigatório. */
-const ERROS = { perfil: errosPerfil, sintomas: errosSintomas, fatores: errosFatores };
+const ERROS = { perfil: errosPerfil, sintomas: errosSintomas, fatores: errosFatores, revisao: () => (cenario ? {} : { cenario: MSG.cenario }) };
 
 /* ---------- Estado → tela ---------- */
 
@@ -264,7 +319,7 @@ function voltar() {
   ir(ORDEM[ORDEM.indexOf(etapa) - 1]);
 }
 
-function continuar() {
+function continuar(botaoContinuar) {
   const erros = ERROS[etapa]?.(respostas) ?? {};
   if (Object.keys(erros).length) {
     tentou = true;
@@ -277,11 +332,12 @@ function continuar() {
     respostas = {};
     return ir('encerrado');
   }
+  if (etapa === 'revisao') return verCenario(botaoContinuar);
   ir(ORDEM[ORDEM.indexOf(etapa) + 1] ?? 'inicio');
 }
 
 /** Ações dos botões, pelo data-acao. */
-const ACOES = { iniciar, voltar, continuar, limpar: limparTudo };
+const ACOES = { iniciar, voltar, continuar, limpar: limparTudo, editar: (botaoEditar) => ir(botaoEditar.dataset.etapa) };
 
 /** Guarda a resposta em memória e ajusta a tela. */
 function responder(mudanca) {
@@ -298,6 +354,10 @@ app.addEventListener('input', ({ target }) => {
 app.addEventListener('change', ({ target }) => {
   if (target.type !== 'radio') return;
   const { name, value } = target;
+  if (name === 'cenario') {
+    cenario = value;
+    return sincronizar();
+  }
   responder(name === 'dorNoPeito' || name === 'irradiacao' ? mudancaDor(name, value) : { [name]: value });
 });
 
