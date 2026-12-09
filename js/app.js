@@ -75,14 +75,56 @@ function emConstrucao(titulo, issue) {
       numero: NUMERO[etapa],
       titulo,
       apoio: `Esta etapa ainda está em construção (issue #${issue}).`,
-      rodape: etapa === 'inicio' ? botao('Continuar', 'continuar') : undefined,
     });
 }
 
 /* ---------- Telas ---------- */
 
+/** A capa (pôster). Também é desenhada parada nas três partes que se separam no Começar. */
+function capa() {
+  // Sem espaços entre as partes do nome: o desenho controla o espaço; o nome lido vem do aria-label
+  return `
+    <div class="capa">
+      <div class="capa-papel" aria-hidden="true"></div>
+      <div class="capa-topo">
+        <span class="capa-fametro"><img src="img/fametro-icone-papel.svg" alt="" />FAMETRO · Extensão</span>
+        <span aria-label="Etapa 1 de 6">01/06</span>
+      </div>
+      <h1 class="capa-nome" aria-label="Meu Coração é Tecnológico"><span class="capa-l1">Meu<img class="capa-coracao" src="img/simbolo-papel.svg" alt="" /></span><span class="capa-l2">Coração</span><span class="capa-e">é</span><span class="capa-l3">Tecnológico</span></h1>
+      <p class="capa-frase">na rua, no sol, sem guardar <span class="capa-nenhuma">nenhuma</span> resposta.</p>
+      <ul class="capa-info">
+        <li>Triagem educativa · 18 anos ou mais</li>
+        <li>Não é diagnóstico</li>
+        <li>Em urgência, não espere: ligue 192</li>
+        <li>Sem nome, CPF ou contato</li>
+        <li>Nada fica salvo</li>
+      </ul>
+      <button type="button" class="capa-botao" data-acao="iniciar"><span>Iniciar triagem</span><span class="capa-tempo">5 min</span></button>
+    </div>`;
+}
+
+/**
+ * Etapa 1 → 2 (guia, seção 8): o botão inverte por 2 quadros e a capa se parte pelo rasgo
+ * em cima de "Sobre você". Com movimento reduzido, troca de tela direto.
+ */
+function iniciar(botaoIniciar) {
+  if (botaoIniciar.classList.contains('pressionado')) return; // segundo toque durante os 2 quadros
+  if (movimentoReduzido()) return ir('perfil');
+  botaoIniciar.classList.add('pressionado');
+  setTimeout(() => {
+    ir('perfil');
+    const saindo = document.createElement('div');
+    saindo.className = 'capa-caixa capa-saindo';
+    saindo.setAttribute('aria-hidden', 'true');
+    saindo.inert = true;
+    saindo.innerHTML = ['cima', 'baixo', 'faixa'].map((parte) => `<div class="capa-parte capa-parte-${parte}">${capa()}</div>`).join('');
+    saindo.lastChild.addEventListener('animationend', () => saindo.remove());
+    document.body.append(saindo);
+  }, 2 * QUADRO);
+}
+
 const TELAS = {
-  inicio: emConstrucao('Meu coração é tecnológico', 3),
+  inicio: () => `<div class="capa-caixa">${capa()}</div>`,
   perfil: emConstrucao('Sobre você', 4),
   sintomas: emConstrucao('Como você está agora', 5),
   fatores: emConstrucao('Fatores de risco', 6),
@@ -157,7 +199,7 @@ function continuar() {
 }
 
 /** Ações dos botões, pelo data-acao. */
-const ACOES = { voltar, continuar, limpar: limparTudo };
+const ACOES = { iniciar, voltar, continuar, limpar: limparTudo };
 
 app.addEventListener('click', (e) => {
   const alvo = e.target.closest('[data-acao]');
