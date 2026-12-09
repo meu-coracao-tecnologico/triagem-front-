@@ -420,4 +420,8 @@ app.addEventListener('click', (e) => {
 addEventListener('pagehide', limparTudo);
 addEventListener('pageshow', (e) => e.persisted && limparTudo());
 
+// Sem internet depois do primeiro carregamento (#13). Aberto direto do arquivo, não há service worker;
+// se o registro falhar, o app segue igual, só não funciona offline.
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
 ir('inicio');
