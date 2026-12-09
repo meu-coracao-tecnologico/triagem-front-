@@ -94,16 +94,6 @@ function campoTexto(campo, texto, apoio) {
     </div>`;
 }
 
-/** Lugar de uma tela que ainda não existe. Sai quando a issue da tela for resolvida. */
-function emConstrucao(titulo, issue) {
-  return () =>
-    moldura({
-      numero: NUMERO[etapa],
-      titulo,
-      apoio: `Esta etapa ainda está em construção (issue #${issue}).`,
-    });
-}
-
 /* ---------- Telas ---------- */
 
 /** A capa (pôster). Também é desenhada parada nas três partes que se separam no Começar. */
@@ -255,6 +245,55 @@ function verCenario(botaoVer) {
   setTimeout(() => ir('resultado'), 2 * QUADRO);
 }
 
+/** Etapa 6: o cenário escolhido na revisão, em tela inteira na cor (guia, seções 7 e 8). */
+function resultado() {
+  const titulo = CENARIOS.find(([valor]) => valor === cenario)[1];
+  const cheio = cenario === 'vermelho';
+  const ligar = cheio ? 'Ligar para o SAMU' : 'Emergência: SAMU';
+  const tela = moldura({
+    numero: NUMERO.resultado,
+    classe: `resultado resultado-${cenario}`,
+    simbolo: cenario === 'amarelo' ? 'tinta' : 'papel',
+    rotulo: `Cenário demonstrativo · ${cenario[0].toUpperCase()}${cenario.slice(1)}`,
+    titulo,
+    corpo: `
+      <p class="orientacao">${ORIENTACAO[cenario]}</p>
+      ${cenario === 'verde' ? '' : `<a class="ligar${cheio ? ' ligar-cheio' : ''}" href="tel:192">${ligar} <span class="mono">192</span></a>`}
+      <div class="aviso"><p class="aviso-rotulo">Não é diagnóstico</p><p>${AVISO_DIAGNOSTICO}</p></div>
+      <div class="aviso"><p class="aviso-rotulo">Cenário demonstrativo</p><p>${AVISO_CENARIO}</p></div>
+      <p class="apagadas">Suas respostas já foram apagadas.</p>`,
+    rodape:
+      botao('Encerrar', 'limpar', 'secundario') +
+      `<button type="button" class="botao botao-${cheio ? 'secundario' : 'escuro'} nova" data-acao="novaTriagem">Iniciar nova triagem</button>`,
+  });
+  return movimentoReduzido() ? tela : tela + preparo();
+}
+
+/**
+ * "Preparando o cenário" (guia, seção 8): o coração enche de ultramar, vira a cor do cenário,
+ * a cor toma o papel e a folha sobe rasgando. Só decoração: o resultado já está na tela por baixo.
+ */
+function preparo() {
+  return `
+    <div class="preparo resultado-${cenario}" aria-hidden="true">
+      <div class="preparo-folha">
+        <div class="cabecalho">
+          <span class="marca"><img class="marca-simbolo" src="img/simbolo-pequeno-ultramar.svg" alt="" />Meu coração é tecnológico</span>
+          <span class="mono">05/06</span>
+        </div>
+        <div class="corpo">
+          <p class="preparo-titulo">Preparando o cenário</p>
+          <p class="apoio">Cenário escolhido na revisão.</p>
+          <div class="preparo-coracao">
+            <div class="preparo-nivel"><div class="preparo-agua"></div></div>
+            <div class="preparo-mancha"></div>
+          </div>
+        </div>
+      </div>
+      <img class="preparo-rasgo" src="img/texturas/borda-rasgo-${cenario}.png" alt="" />
+    </div>`;
+}
+
 const TELAS = {
   inicio: () => `<div class="capa-caixa">${capa()}</div>`,
   perfil,
@@ -262,7 +301,7 @@ const TELAS = {
   sintomas,
   fatores,
   revisao,
-  resultado: emConstrucao('Resultado', 8),
+  resultado,
 };
 
 /** Validação de cada etapa: devolve { campo: mensagem }. Etapa sem entrada não tem campo obrigatório. */
@@ -336,8 +375,18 @@ function continuar(botaoContinuar) {
   ir(ORDEM[ORDEM.indexOf(etapa) + 1] ?? 'inicio');
 }
 
+function novaTriagem() {
+  limparTudo();
+  ir('perfil');
+}
+
 /** Ações dos botões, pelo data-acao. */
-const ACOES = { iniciar, voltar, continuar, limpar: limparTudo, editar: (botaoEditar) => ir(botaoEditar.dataset.etapa) };
+const ACOES = { iniciar, voltar, continuar, novaTriagem, limpar: limparTudo, editar: (botaoEditar) => ir(botaoEditar.dataset.etapa) };
+
+// A folha do "Preparando o cenário" sai da tela quando termina de subir.
+app.addEventListener('animationend', (e) => {
+  if (e.animationName === 'preparo-sobe') e.target.remove();
+});
 
 /** Guarda a resposta em memória e ajusta a tela. */
 function responder(mudanca) {
