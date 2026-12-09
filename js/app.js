@@ -189,18 +189,29 @@ function sintomas() {
   });
 }
 
+/** Etapa 4: fatores de risco. */
+function fatores() {
+  return moldura({
+    numero: NUMERO.fatores,
+    titulo: 'Fatores de risco',
+    apoio: 'Se não souber, tudo bem: marque "Não sei".',
+    cancelar: true,
+    corpo: PERGUNTAS_FATORES.map(([campo, texto]) => pergunta(campo, texto, SIM_NAO_NAOSEI)).join(''),
+  });
+}
+
 const TELAS = {
   inicio: () => `<div class="capa-caixa">${capa()}</div>`,
   perfil,
   encerrado,
   sintomas,
-  fatores: emConstrucao('Fatores de risco', 6),
+  fatores,
   revisao: emConstrucao('Confira', 7),
   resultado: emConstrucao('Resultado', 8),
 };
 
 /** Validação de cada etapa: devolve { campo: mensagem }. Etapa sem entrada não tem campo obrigatório. */
-const ERROS = { perfil: errosPerfil, sintomas: errosSintomas };
+const ERROS = { perfil: errosPerfil, sintomas: errosSintomas, fatores: errosFatores };
 
 /* ---------- Estado → tela ---------- */
 

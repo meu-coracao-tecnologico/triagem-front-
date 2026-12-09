@@ -40,3 +40,10 @@ function mudancaDor(campo, valor) {
   const apagar = Object.fromEntries(CAMPOS_DOR.map((c) => [c, undefined]));
   return { ...apagar, dorNoPeito: valor, localIrradiacao: undefined };
 }
+
+/** Etapa 4: hipertensão e diabetes, as duas obrigatórias. */
+function errosFatores(r) {
+  const erros = {};
+  for (const campo of ['hipertensao', 'diabetes']) if (!r[campo]) erros[campo] = MSG.responda;
+  return erros;
+}

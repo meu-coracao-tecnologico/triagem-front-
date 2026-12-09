@@ -54,3 +54,8 @@ test('sintomas: mudar dor no peito para Não apaga as respostas complementares',
   const i = vm.runInContext("mudancaDor('irradiacao', 'nao')", contexto);
   assert.ok('localIrradiacao' in i && i.localIrradiacao === undefined);
 });
+
+test('fatores: hipertensão e diabetes são obrigatórias; "Não sei" vale como resposta', () => {
+  assert.deepEqual(Object.keys(g('errosFatores')({})), ['hipertensao', 'diabetes']);
+  assert.deepEqual(g('errosFatores')({ hipertensao: 'naosabe', diabetes: 'nao' }), {});
+});
