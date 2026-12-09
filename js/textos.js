@@ -24,3 +24,43 @@ const SEXO = [
   ['masculino', 'Masculino'],
   ['prefiro-nao-informar', 'Prefiro não informar'],
 ];
+
+/** Etapa 3: perguntas gerais de sinais e sintomas (seção 3.2). */
+const PERGUNTAS_GERAIS = [
+  ['faltaDeAr', 'Você apresenta falta de ar?'],
+  ['suorFrio', 'Você apresenta suor frio?'],
+  ['tontura', 'Você apresenta tontura?'],
+  ['palpitacoes', 'Você apresenta palpitações?'],
+];
+
+const PERGUNTA_DOR = 'Você apresenta dor no peito?';
+const PERGUNTA_DESMAIO = 'Você apresentou desmaio ou perda de consciência junto com os sintomas?';
+
+/** Perguntas complementares da dor (seção 3.3): só aparecem com dor no peito. */
+const PERGUNTAS_DOR = [
+  ['dorAtual', 'A dor no peito está acontecendo neste momento?', SIM_NAO],
+  [
+    'tempoDor',
+    'Há quanto tempo a dor começou?',
+    [
+      ['menos15', 'Menos de 15 minutos'],
+      ['15oumais', '15 minutos ou mais'],
+      ['naosabe', 'Não sei'],
+    ],
+  ],
+  [
+    'intensidade',
+    'Como você classificaria a intensidade da dor?',
+    [
+      ['leve', 'Leve'],
+      ['moderada', 'Moderada'],
+      ['intensa', 'Intensa'],
+      ['naosabe', 'Não sei'],
+    ],
+  ],
+  ['inicioRepentino', 'A dor começou de forma repentina?', SIM_NAO_NAOSEI],
+];
+
+/** Irradiação (seções 1.2 e 3.2): com "Sim", pergunta o local (opcional). */
+const PERGUNTA_IRRADIACAO = 'A dor se espalha para outra região?';
+const PERGUNTA_LOCAL = 'Para onde a dor se espalha?';
