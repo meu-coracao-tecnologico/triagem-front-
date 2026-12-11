@@ -11,12 +11,12 @@
 
 body {
   margin: 0;
-  min-width: 320px;
   font-family: var(--fonte-texto);
   font-size: 16px;
   line-height: 1.45;
   color: var(--cor-tinta);
   background: var(--cor-papel);
+  overflow-wrap: break-word; /* palavra que não cabe quebra em vez de empurrar a tela para o lado */
 }
 
 [hidden] {
@@ -36,7 +36,8 @@ body {
   color: var(--cor-papel);
   font-family: var(--fonte-mono);
   font-weight: 700;
-  font-size: 11px;
+  /* o aviso não quebra nem é cortado: em tela estreita (ou com zoom) a letra encolhe para caber */
+  font-size: min(11px, calc((100vw - 32px) / 27));
   letter-spacing: 0.02em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -44,6 +45,7 @@ body {
 
 .tela {
   max-width: var(--largura-max);
+  margin-inline: auto;
   padding: var(--esp-3) var(--esp-2);
 }
 
@@ -51,7 +53,7 @@ h1 {
   margin: 0 0 var(--esp-1);
   font-family: var(--fonte-nome);
   font-weight: 900;
-  font-size: 44px;
+  font-size: min(44px, 13vw); /* encolhe só abaixo de ~340px (celular com zoom) */
   line-height: 0.92;
   text-transform: uppercase;
   letter-spacing: -0.03em;
@@ -252,6 +254,7 @@ a {
   display: flex;
   flex-direction: column;
   max-width: var(--largura-max);
+  margin-inline: auto;
   min-height: calc(100dvh - 28px);
 }
 .cabecalho {

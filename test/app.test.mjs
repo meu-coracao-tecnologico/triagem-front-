@@ -125,3 +125,10 @@ test('regras: o service worker guarda todos os arquivos que o app usa (#13)', ()
   }
   for (const usado of usados) assert.ok(lista.includes(usado), `${usado} falta na lista do sw.js`);
 });
+
+// Com duração de 1ms e step-end, o Chrome terminava a animação em 0,999… e o coração ficava ultramar.
+test('preparo: o coração troca para a cor do cenário de forma instantânea', () => {
+  const css = ler(join(RAIZ, 'css', 'resultado.css'));
+  assert.match(css, /preparo-troca 0s var\(--cheio\) forwards/);
+  assert.match(css, /@keyframes preparo-troca \{\s*to \{ background: var\(--c\);/);
+});

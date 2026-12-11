@@ -45,7 +45,7 @@ body:has(.resultado-vermelho) {
   text-transform: uppercase;
 }
 .resultado h1 {
-  font-size: 48px;
+  font-size: min(48px, 14vw);
 }
 .resultado .orientacao {
   margin-top: var(--esp-3);
@@ -149,10 +149,11 @@ body:has(.resultado-vermelho) {
 .preparo-folha .cabecalho,
 .preparo-folha .corpo {
   max-width: var(--largura-max);
+  margin-inline: auto;
 }
 .preparo-titulo {
   margin: 0;
-  font: 900 44px / 0.92 var(--fonte-nome);
+  font: 900 min(44px, 13vw) / 0.92 var(--fonte-nome);
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
@@ -191,10 +192,11 @@ body:has(.resultado-vermelho) {
   width: 120%;
   height: 0;
   background: var(--cor-marca);
+  /* A troca é instantânea (0s): com 1ms e step-end o Chrome parava em 0,999… e o coração nunca mudava de cor */
   animation:
     preparo-encher var(--encher) steps(13) both,
     preparo-treme calc(3 * var(--quadro)) step-end 0s 4,
-    preparo-troca 1ms step-end var(--cheio) forwards;
+    preparo-troca 0s var(--cheio) forwards;
 }
 @keyframes preparo-encher {
   to {

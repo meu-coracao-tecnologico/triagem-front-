@@ -29,6 +29,8 @@ const ARQUIVOS = [
   'img/simbolo-pequeno-papel.svg',
   'img/simbolo-pequeno-tinta.svg',
   'img/texturas/fundo-capa.png',
+  'img/texturas/papel-faixa.webp',
+  'img/texturas/azul.jpg',
   'img/texturas/sublinhado.png',
   'img/texturas/borda-rasgo-verde.png',
   'img/texturas/borda-rasgo-amarelo.png',
