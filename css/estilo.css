@@ -44,6 +44,7 @@ body {
 
 .tela {
   max-width: var(--largura-max);
+  margin-inline: auto;
   padding: var(--esp-3) var(--esp-2);
 }
 
@@ -246,6 +247,7 @@ a {
   display: flex;
   flex-direction: column;
   max-width: var(--largura-max);
+  margin-inline: auto;
   min-height: calc(100dvh - 28px);
 }
 .cabecalho {

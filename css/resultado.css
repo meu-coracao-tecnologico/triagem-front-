@@ -131,6 +131,7 @@ body:has(.resultado-vermelho) { background: var(--cor-vermelho); }
 .preparo-folha .cabecalho,
 .preparo-folha .corpo {
   max-width: var(--largura-max);
+  margin-inline: auto;
 }
 .preparo-titulo {
   margin: 0;
