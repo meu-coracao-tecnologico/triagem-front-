@@ -8,7 +8,15 @@ const app = document.getElementById('app');
 
 /** Etapas da Fase 2, seção 1.2, na ordem do Continuar. 'encerrado' é o fim para menores de 18 anos. */
 const ORDEM = ['inicio', 'perfil', 'sintomas', 'fatores', 'revisao', 'resultado'];
-const NUMERO = { inicio: 1, perfil: 2, sintomas: 3, fatores: 4, revisao: 5, resultado: 6, encerrado: 2 };
+const NUMERO = {
+  inicio: 1,
+  perfil: 2,
+  sintomas: 3,
+  fatores: 4,
+  revisao: 5,
+  resultado: 6,
+  encerrado: 2,
+};
 const TOTAL = 6;
 const QUADRO = 1000 / 12; // stop motion a 12 quadros por segundo (guia, seção 8)
 
@@ -31,15 +39,30 @@ function botao(texto, acao, variante = 'principal') {
 }
 
 /** Rodapé padrão: Voltar (contorno) e Continuar (ultramar). */
-const rodapePadrao = (continuar = 'Continuar') => botao('Voltar', 'voltar', 'secundario') + botao(continuar, 'continuar');
+const rodapePadrao = (continuar = 'Continuar') =>
+  botao('Voltar', 'voltar', 'secundario') + botao(continuar, 'continuar');
 
 /**
  * Estrutura das telas internas: cabeçalho, progresso, corpo e rodapé. A faixa de teste fica no index.html.
  * O símbolo é <img> e não máscara de CSS: máscara não carrega quando o index.html abre direto do arquivo.
  */
-function moldura({ numero, titulo, rotulo = '', apoio = '', corpo = '', rodape = rodapePadrao(), classe = '', cancelar = false, simbolo = 'ultramar' }) {
+function moldura({
+  numero,
+  titulo,
+  rotulo = '',
+  apoio = '',
+  corpo = '',
+  rodape = rodapePadrao(),
+  classe = '',
+  cancelar = false,
+  simbolo = 'ultramar',
+}) {
   const segmentos = Array.from({ length: TOTAL }, (_, i) =>
-    i + 1 < numero ? '<i class="feito"></i>' : i + 1 === numero ? '<i class="atual"></i>' : '<i></i>',
+    i + 1 < numero
+      ? '<i class="feito"></i>'
+      : i + 1 === numero
+        ? '<i class="atual"></i>'
+        : '<i></i>',
   ).join('');
   return `
     <div class="moldura ${classe}">
@@ -133,7 +156,9 @@ function iniciar(botaoIniciar) {
     saindo.className = 'capa-caixa capa-saindo';
     saindo.setAttribute('aria-hidden', 'true');
     saindo.inert = true;
-    saindo.innerHTML = ['cima', 'baixo', 'faixa'].map((parte) => `<div class="capa-parte capa-parte-${parte}">${capa()}</div>`).join('');
+    saindo.innerHTML = ['cima', 'baixo', 'faixa']
+      .map((parte) => `<div class="capa-parte capa-parte-${parte}">${capa()}</div>`)
+      .join('');
     saindo.lastChild.addEventListener('animationend', () => saindo.remove());
     document.body.append(saindo);
   }, 2 * QUADRO);
@@ -165,7 +190,9 @@ function encerrado() {
 
 /** Etapa 3: sinais e sintomas (Fase 2, seções 3.2 e 3.3). As perguntas da dor só aparecem com "Sim". */
 function sintomas() {
-  const dor = PERGUNTAS_DOR.map(([campo, texto, opcoes]) => pergunta(campo, texto, opcoes, campo === 'tempoDor' || campo === 'intensidade')).join('');
+  const dor = PERGUNTAS_DOR.map(([campo, texto, opcoes]) =>
+    pergunta(campo, texto, opcoes, campo === 'tempoDor' || campo === 'intensidade'),
+  ).join('');
   return moldura({
     numero: NUMERO.sintomas,
     titulo: 'Como você está agora',
@@ -189,7 +216,9 @@ function fatores() {
     titulo: 'Fatores de risco',
     apoio: 'Se não souber, tudo bem: marque "Não sei".',
     cancelar: true,
-    corpo: PERGUNTAS_FATORES.map(([campo, texto]) => pergunta(campo, texto, SIM_NAO_NAOSEI)).join(''),
+    corpo: PERGUNTAS_FATORES.map(([campo, texto]) => pergunta(campo, texto, SIM_NAO_NAOSEI)).join(
+      '',
+    ),
   });
 }
 
@@ -305,7 +334,12 @@ const TELAS = {
 };
 
 /** Validação de cada etapa: devolve { campo: mensagem }. Etapa sem entrada não tem campo obrigatório. */
-const ERROS = { perfil: errosPerfil, sintomas: errosSintomas, fatores: errosFatores, revisao: () => (cenario ? {} : { cenario: MSG.cenario }) };
+const ERROS = {
+  perfil: errosPerfil,
+  sintomas: errosSintomas,
+  fatores: errosFatores,
+  revisao: () => (cenario ? {} : { cenario: MSG.cenario }),
+};
 
 /* ---------- Estado → tela ---------- */
 
@@ -321,7 +355,8 @@ function ir(nova) {
 
 /** Deixa a tela igual ao estado: opções marcadas, perguntas condicionais e erros. Não redesenha, então o foco fica onde está. */
 function sincronizar() {
-  for (const bloco of app.querySelectorAll('[data-se]')) bloco.hidden = respostas[bloco.dataset.se] !== 'sim';
+  for (const bloco of app.querySelectorAll('[data-se]'))
+    bloco.hidden = respostas[bloco.dataset.se] !== 'sim';
 
   for (const input of app.querySelectorAll('input[name]')) {
     const valor = input.name === 'cenario' ? cenario : respostas[input.name];
@@ -381,7 +416,14 @@ function novaTriagem() {
 }
 
 /** Ações dos botões, pelo data-acao. */
-const ACOES = { iniciar, voltar, continuar, novaTriagem, limpar: limparTudo, editar: (botaoEditar) => ir(botaoEditar.dataset.etapa) };
+const ACOES = {
+  iniciar,
+  voltar,
+  continuar,
+  novaTriagem,
+  limpar: limparTudo,
+  editar: (botaoEditar) => ir(botaoEditar.dataset.etapa),
+};
 
 // A folha do "Preparando o cenário" sai da tela quando termina de subir.
 app.addEventListener('animationend', (e) => {
@@ -397,7 +439,9 @@ function responder(mudanca) {
 // Campos de texto: a cada tecla. A idade fica só com dígitos.
 app.addEventListener('input', ({ target }) => {
   if (!target.name || target.type === 'radio') return;
-  responder({ [target.name]: target.name === 'idade' ? soDigitos(target.value) : target.value || undefined });
+  responder({
+    [target.name]: target.name === 'idade' ? soDigitos(target.value) : target.value || undefined,
+  });
 });
 
 app.addEventListener('change', ({ target }) => {
@@ -407,7 +451,9 @@ app.addEventListener('change', ({ target }) => {
     cenario = value;
     return sincronizar();
   }
-  responder(name === 'dorNoPeito' || name === 'irradiacao' ? mudancaDor(name, value) : { [name]: value });
+  responder(
+    name === 'dorNoPeito' || name === 'irradiacao' ? mudancaDor(name, value) : { [name]: value },
+  );
 });
 
 app.addEventListener('click', (e) => {
@@ -422,6 +468,7 @@ addEventListener('pageshow', (e) => e.persisted && limparTudo());
 
 // Sem internet depois do primeiro carregamento (#13). Aberto direto do arquivo, não há service worker;
 // se o registro falhar, o app segue igual, só não funciona offline.
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol !== 'file:')
+  navigator.serviceWorker.register('sw.js').catch(() => {});
 
 ir('inicio');

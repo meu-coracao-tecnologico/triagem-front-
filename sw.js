@@ -36,7 +36,12 @@ const ARQUIVOS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(ARQUIVOS))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 // Versão nova do CACHE apaga as antigas.
@@ -44,7 +49,9 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((nomes) => Promise.all(nomes.filter((nome) => nome !== CACHE).map((nome) => caches.delete(nome))))
+      .then((nomes) =>
+        Promise.all(nomes.filter((nome) => nome !== CACHE).map((nome) => caches.delete(nome))),
+      )
       .then(() => self.clients.claim()),
   );
 });
@@ -58,5 +65,7 @@ self.addEventListener('fetch', (e) => {
     return resposta;
   });
   e.waitUntil(daRede.catch(() => {}));
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((guardado) => guardado || daRede));
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then((guardado) => guardado || daRede),
+  );
 });
