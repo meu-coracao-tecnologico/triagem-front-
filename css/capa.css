@@ -1,17 +1,24 @@
 /*
- * Capa (guia, seções 2, 8 e 9). Desenhada em 360 × 740 e escalada pela largura:
- * --u é 1px do desenho. Só o papel e o coração se mexem, em stop motion a 12 qps.
+ * Capa (guia, seções 2, 8 e 9). Desenhada em 360 × 740 e esticada para preencher a tela
+ * abaixo da faixa de teste: --ux e --uy são 1px do desenho na horizontal e na vertical
+ * (posições), --u é o menor dos dois (tamanhos), para nada se sobrepor em tela baixa.
+ * O papel estica junto, então o rasgo e os recortes da saída continuam no mesmo lugar.
+ * Só o papel e o coração se mexem, em stop motion a 12 qps.
  */
 
 .capa-caixa {
-  container-type: inline-size;
-  width: min(100%, var(--largura-max), calc((100dvh - 28px) * 360 / 740));
+  container-type: size;
+  width: min(100%, var(--largura-max));
+  height: calc(100dvh - 28px);
+  margin-inline: auto;
 }
 
 .capa {
-  --u: calc(100cqw / 360);
+  --ux: calc(100cqw / 360);
+  --uy: calc(100cqh / 740);
+  --u: min(var(--ux), var(--uy));
   position: relative;
-  aspect-ratio: 360 / 740;
+  height: 100%;
   overflow: hidden;
   background: var(--cor-marca);
   color: var(--cor-papel);
@@ -32,9 +39,9 @@
 
 .capa-topo {
   position: absolute;
-  top: calc(24 * var(--u));
-  left: calc(32 * var(--u));
-  right: calc(32 * var(--u));
+  top: calc(24 * var(--uy));
+  left: calc(32 * var(--ux));
+  right: calc(32 * var(--ux));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -56,9 +63,9 @@
 
 .capa-nome {
   position: absolute;
-  top: calc(140 * var(--u));
-  left: calc(32 * var(--u));
-  right: calc(32 * var(--u));
+  top: calc(140 * var(--uy));
+  left: calc(32 * var(--ux));
+  right: calc(32 * var(--ux));
   margin: 0;
   font: 900 calc(86 * var(--u)) / 0.9 var(--fonte-nome);
   letter-spacing: -0.03em;
@@ -94,8 +101,9 @@
 
 .capa-frase {
   position: absolute;
-  top: calc(452 * var(--u));
-  left: calc(40 * var(--u));
+  top: calc(452 * var(--uy));
+  left: calc(40 * var(--ux));
+  width: calc(320 * var(--u)); /* quebra depois de "guardar", como no desenho */
   margin: 0;
   z-index: 0; /* o sublinhado fica atrás do texto, mas na frente do papel */
   color: var(--cor-tinta);
@@ -118,9 +126,10 @@
 
 .capa-info {
   position: absolute;
-  top: calc(568 * var(--u));
-  left: calc(32 * var(--u));
-  right: calc(32 * var(--u));
+  /* Em tela baixa o botão para em 48px de altura: a lista sobe para não encostar nele */
+  top: min(calc(568 * var(--uy)), calc(100% - 33 * var(--uy) - max(56 * var(--u), var(--alvo)) - 82.5 * var(--u)));
+  left: calc(32 * var(--ux));
+  right: calc(32 * var(--ux));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -131,9 +140,9 @@
 
 .capa-botao {
   position: absolute;
-  left: calc(32 * var(--u));
-  right: calc(32 * var(--u));
-  bottom: calc(24 * var(--u));
+  left: calc(32 * var(--ux));
+  right: calc(32 * var(--ux));
+  bottom: calc(24 * var(--uy));
   height: calc(56 * var(--u));
   min-height: var(--alvo);
   display: flex;
@@ -166,6 +175,7 @@
   position: fixed;
   top: 28px;
   left: 0;
+  right: 0;
   z-index: 1; /* abaixo da faixa de teste */
   pointer-events: none;
 }
