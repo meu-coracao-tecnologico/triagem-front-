@@ -173,10 +173,11 @@ body:has(.resultado-vermelho) { background: var(--cor-vermelho); }
   width: 120%;
   height: 0;
   background: var(--cor-marca);
+  /* A troca é instantânea (0s): com 1ms e step-end o Chrome parava em 0,999… e o coração nunca mudava de cor */
   animation:
     preparo-encher var(--encher) steps(13) both,
     preparo-treme calc(3 * var(--quadro)) step-end 0s 4,
-    preparo-troca 1ms step-end var(--cheio) forwards;
+    preparo-troca 0s var(--cheio) forwards;
 }
 @keyframes preparo-encher {
   to { height: 110%; }
