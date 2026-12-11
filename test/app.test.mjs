@@ -130,5 +130,5 @@ test('regras: o service worker guarda todos os arquivos que o app usa (#13)', ()
 test('preparo: o coração troca para a cor do cenário de forma instantânea', () => {
   const css = ler(join(RAIZ, 'css', 'resultado.css'));
   assert.match(css, /preparo-troca 0s var\(--cheio\) forwards/);
-  assert.match(css, /@keyframes preparo-troca \{\s*to \{ background: var\(--c\);/);
+  assert.match(css, /@keyframes preparo-troca \{\s*to \{\s*background: var\(--c\);/);
 });
