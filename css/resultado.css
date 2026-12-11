@@ -3,18 +3,33 @@
  * --c = fundo, --t = texto: papel no verde e no vermelho, tinta no amarelo.
  */
 
-.resultado-verde { --c: var(--cor-verde); --t: var(--cor-papel); }
-.resultado-amarelo { --c: var(--cor-amarelo); --t: var(--cor-tinta); }
-.resultado-vermelho { --c: var(--cor-vermelho); --t: var(--cor-papel); }
+.resultado-verde {
+  --c: var(--cor-verde);
+  --t: var(--cor-papel);
+}
+.resultado-amarelo {
+  --c: var(--cor-amarelo);
+  --t: var(--cor-tinta);
+}
+.resultado-vermelho {
+  --c: var(--cor-vermelho);
+  --t: var(--cor-papel);
+}
 
 .resultado {
   background: var(--c);
   color: var(--t);
 }
 /* Fora da moldura (telas largas) a cor continua */
-body:has(.resultado-verde) { background: var(--cor-verde); }
-body:has(.resultado-amarelo) { background: var(--cor-amarelo); }
-body:has(.resultado-vermelho) { background: var(--cor-vermelho); }
+body:has(.resultado-verde) {
+  background: var(--cor-verde);
+}
+body:has(.resultado-amarelo) {
+  background: var(--cor-amarelo);
+}
+body:has(.resultado-vermelho) {
+  background: var(--cor-vermelho);
+}
 .resultado .progresso i,
 .resultado .progresso i.feito {
   background: var(--t);
@@ -62,7 +77,10 @@ body:has(.resultado-vermelho) { background: var(--cor-vermelho); }
   color: var(--cor-tinta);
   font: 700 19px var(--fonte-texto);
   text-decoration: none;
-  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao);
+  transition:
+    background-color var(--transicao),
+    color var(--transicao),
+    border-color var(--transicao);
 }
 .ligar .mono {
   font-size: 26px;
@@ -181,16 +199,27 @@ body:has(.resultado-vermelho) { background: var(--cor-vermelho); }
     preparo-troca 0s var(--cheio) forwards;
 }
 @keyframes preparo-encher {
-  to { height: 110%; }
+  to {
+    height: 110%;
+  }
 }
 /* A linha do nível treme: 3 posições fixas */
 @keyframes preparo-treme {
-  0% { transform: none; }
-  33.33% { transform: translateX(-2px) rotate(2deg); }
-  66.67% { transform: translateX(2px) rotate(-2deg); }
+  0% {
+    transform: none;
+  }
+  33.33% {
+    transform: translateX(-2px) rotate(2deg);
+  }
+  66.67% {
+    transform: translateX(2px) rotate(-2deg);
+  }
 }
 @keyframes preparo-troca {
-  to { background: var(--c); height: 110%; }
+  to {
+    background: var(--c);
+    height: 110%;
+  }
 }
 /* Cheio, segura 2 quadros na cor; depois a cor sai do coração e toma o papel aos trancos */
 .preparo-mancha {
@@ -206,13 +235,27 @@ body:has(.resultado-vermelho) { background: var(--cor-vermelho); }
   animation: preparo-mancha var(--dur-expandir) step-end var(--espalhar) forwards;
 }
 @keyframes preparo-mancha {
-  0% { transform: scale(0.03) rotate(0deg); }
-  16.67% { transform: scale(0.07) rotate(14deg); }
-  33.33% { transform: scale(0.14) rotate(-8deg); }
-  50% { transform: scale(0.26) rotate(20deg); }
-  66.67% { transform: scale(0.45) rotate(6deg); }
-  83.33% { transform: scale(0.75) rotate(24deg); }
-  100% { transform: scale(1) rotate(12deg); }
+  0% {
+    transform: scale(0.03) rotate(0deg);
+  }
+  16.67% {
+    transform: scale(0.07) rotate(14deg);
+  }
+  33.33% {
+    transform: scale(0.14) rotate(-8deg);
+  }
+  50% {
+    transform: scale(0.26) rotate(20deg);
+  }
+  66.67% {
+    transform: scale(0.45) rotate(6deg);
+  }
+  83.33% {
+    transform: scale(0.75) rotate(24deg);
+  }
+  100% {
+    transform: scale(1) rotate(12deg);
+  }
 }
 /* A folha, já na cor, sobe com a borda rasgada (foto de papel real) */
 .preparo-rasgo {
@@ -223,14 +266,34 @@ body:has(.resultado-vermelho) { background: var(--cor-vermelho); }
   display: block;
 }
 @keyframes preparo-sobe {
-  0% { transform: translateY(calc(0 * (-100% - 45vw))); }
-  11.11% { transform: translateY(calc(0 * (-100% - 45vw))); }
-  22.22% { transform: translateY(calc(0.01 * (-100% - 45vw))); }
-  33.33% { transform: translateY(calc(0.04 * (-100% - 45vw))); }
-  44.44% { transform: translateY(calc(0.09 * (-100% - 45vw))); }
-  55.56% { transform: translateY(calc(0.17 * (-100% - 45vw))); }
-  66.67% { transform: translateY(calc(0.3 * (-100% - 45vw))); }
-  77.78% { transform: translateY(calc(0.47 * (-100% - 45vw))); }
-  88.89% { transform: translateY(calc(0.7 * (-100% - 45vw))); }
-  100% { transform: translateY(calc(1 * (-100% - 45vw))); }
+  0% {
+    transform: translateY(calc(0 * (-100% - 45vw)));
+  }
+  11.11% {
+    transform: translateY(calc(0 * (-100% - 45vw)));
+  }
+  22.22% {
+    transform: translateY(calc(0.01 * (-100% - 45vw)));
+  }
+  33.33% {
+    transform: translateY(calc(0.04 * (-100% - 45vw)));
+  }
+  44.44% {
+    transform: translateY(calc(0.09 * (-100% - 45vw)));
+  }
+  55.56% {
+    transform: translateY(calc(0.17 * (-100% - 45vw)));
+  }
+  66.67% {
+    transform: translateY(calc(0.3 * (-100% - 45vw)));
+  }
+  77.78% {
+    transform: translateY(calc(0.47 * (-100% - 45vw)));
+  }
+  88.89% {
+    transform: translateY(calc(0.7 * (-100% - 45vw)));
+  }
+  100% {
+    transform: translateY(calc(1 * (-100% - 45vw)));
+  }
 }

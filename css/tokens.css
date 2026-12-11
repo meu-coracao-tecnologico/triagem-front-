@@ -52,7 +52,7 @@
   --cor-tinta: #111111;
   --cor-tinta-2: #55524c;
   --cor-linha: #bdb8ae;
-  --cor-marca: #2b35c8;      /* ultramar */
+  --cor-marca: #2b35c8; /* ultramar */
   --cor-marca-claro: #e4e6fa;
   /* Cores de cenário: só na revisão e no resultado */
   --cor-verde: #1c6b3c;
@@ -62,7 +62,8 @@
   /* Fontes (seção 4) */
   --fonte-nome: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --fonte-frase: 'Instrument Serif', Georgia, serif;
-  --fonte-texto: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-texto:
+    'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --fonte-mono: 'Atkinson Hyperlegible Mono', ui-monospace, Menlo, Consolas, monospace;
 
   /* Espaço e forma (seções 2 e 6) */

@@ -10,8 +10,11 @@ Front da versão original (plano B): HTML, CSS e JavaScript puros, tudo no naveg
 node --test                           # regras (sem storage, sem rede) e smoke do index.html
 node --test --test-name-pattern=smoke # só o smoke
 npx serve .                           # ou abra index.html direto no navegador
+npx prettier@3.10.2 --write .         # formata (aspas simples, 100 colunas; .md fica de fora)
+npx prettier@3.10.2 --check .         # só confere a formatação
+npx oxlint@1.97.0 --deny-warnings     # lint; aviso também reprova
 ```
-Sem build e sem dependência: os testes usam só o Node 22. O CI roda `node --test` a cada push na `main` e em todo PR. Depois, percorra o fluxo no modo celular (320px) das ferramentas do navegador.
+Sem build e sem dependência: os testes usam só o Node 22, e Prettier e oxlint rodam por `npx` com versão fixa, sem `package.json`. O CI confere formatação e lint e roda `node --test` a cada push na `main` e em todo PR. Depois, percorra o fluxo no modo celular (320px) das ferramentas do navegador.
 
 ## Armadilhas
 

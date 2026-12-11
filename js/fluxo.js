@@ -28,8 +28,10 @@ const CAMPOS_DOR = ['dorAtual', 'tempoDor', 'intensidade', 'inicioRepentino', 'i
 function errosSintomas(r) {
   const erros = {};
   if (!r.dorNoPeito) erros.dorNoPeito = MSG.responda;
-  if (r.dorNoPeito === 'sim') for (const campo of CAMPOS_DOR) if (!r[campo]) erros[campo] = MSG.responda;
-  for (const campo of ['faltaDeAr', 'suorFrio', 'tontura', 'palpitacoes', 'desmaio']) if (!r[campo]) erros[campo] = MSG.responda;
+  if (r.dorNoPeito === 'sim')
+    for (const campo of CAMPOS_DOR) if (!r[campo]) erros[campo] = MSG.responda;
+  for (const campo of ['faltaDeAr', 'suorFrio', 'tontura', 'palpitacoes', 'desmaio'])
+    if (!r[campo]) erros[campo] = MSG.responda;
   return erros;
 }
 
@@ -66,13 +68,32 @@ function resumo(r) {
   const linha = (campo) => {
     const valor = r[campo];
     if (valor === undefined) return [];
-    const texto = campo === 'idade' ? `${valor} anos` : opcoes[campo] ? opcoes[campo].find(([v]) => v === valor)[1] : valor;
+    const texto =
+      campo === 'idade'
+        ? `${valor} anos`
+        : opcoes[campo]
+          ? opcoes[campo].find(([v]) => v === valor)[1]
+          : valor;
     return [[ROTULOS[campo], texto, campo]];
   };
   const blocos = [
     ['Perfil', 'perfil', ['idade', 'sexo']],
-    ['Sinais e sintomas', 'sintomas', ['dorNoPeito', ...CAMPOS_DOR, 'localIrradiacao', ...PERGUNTAS_GERAIS.map(([c]) => c), 'desmaio']],
+    [
+      'Sinais e sintomas',
+      'sintomas',
+      [
+        'dorNoPeito',
+        ...CAMPOS_DOR,
+        'localIrradiacao',
+        ...PERGUNTAS_GERAIS.map(([c]) => c),
+        'desmaio',
+      ],
+    ],
     ['Fatores de risco', 'fatores', ['hipertensao', 'diabetes']],
   ];
-  return blocos.map(([titulo, etapa, campos]) => ({ titulo, etapa, linhas: campos.flatMap(linha) }));
+  return blocos.map(([titulo, etapa, campos]) => ({
+    titulo,
+    etapa,
+    linhas: campos.flatMap(linha),
+  }));
 }

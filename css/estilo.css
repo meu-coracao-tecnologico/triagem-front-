@@ -85,7 +85,10 @@ a {
   border-radius: var(--raio);
   font: 700 17px/1.2 var(--fonte-texto);
   cursor: pointer;
-  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao);
+  transition:
+    background-color var(--transicao),
+    color var(--transicao),
+    border-color var(--transicao);
 }
 .botao-principal {
   background: var(--cor-marca);
@@ -163,7 +166,10 @@ a {
   font-size: 16px;
   text-align: center;
   cursor: pointer;
-  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao);
+  transition:
+    background-color var(--transicao),
+    color var(--transicao),
+    border-color var(--transicao);
 }
 .opcoes-coluna .opcao span {
   justify-content: flex-start;
@@ -382,7 +388,6 @@ a {
   font: 400 17px var(--fonte-texto);
 }
 
-
 /* Revisão: resumo por bloco com Editar, e os cenários (guia, seção 7) */
 .rotulo-secao {
   margin: 0;
@@ -441,9 +446,18 @@ a {
 .cenarios .rotulo-secao {
   margin-bottom: var(--esp-1);
 }
-.cenario-verde { --c: var(--cor-verde); --t: var(--cor-papel); }
-.cenario-amarelo { --c: var(--cor-amarelo); --t: var(--cor-tinta); }
-.cenario-vermelho { --c: var(--cor-vermelho); --t: var(--cor-papel); }
+.cenario-verde {
+  --c: var(--cor-verde);
+  --t: var(--cor-papel);
+}
+.cenario-amarelo {
+  --c: var(--cor-amarelo);
+  --t: var(--cor-tinta);
+}
+.cenario-vermelho {
+  --c: var(--cor-vermelho);
+  --t: var(--cor-papel);
+}
 .cenario {
   position: relative;
 }

@@ -13,5 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npx --yes prettier@3.10.2 --check .
+      - run: npx --yes oxlint@1.97.0 --deny-warnings
       - run: node --test --test-name-pattern=smoke
       - run: node --test

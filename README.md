@@ -17,9 +17,11 @@ Teste no modo celular das ferramentas do navegador, a partir de 320px de largura
 ```bash
 node --test                           # regras (sem storage, sem rede) e smoke do index.html
 node --test --test-name-pattern=smoke # só o smoke
+npx prettier@3.10.2 --write .         # formata o código
+npx oxlint@1.97.0 --deny-warnings     # lint
 ```
 
-Os testes usam só o Node 22. O CI roda `node --test` a cada push na `main` e em todo PR.
+Os testes usam só o Node 22. O CI confere formatação e lint e roda `node --test` a cada push na `main` e em todo PR.
 
 ## Estrutura
 
