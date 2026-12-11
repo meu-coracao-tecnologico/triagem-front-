@@ -20,6 +20,8 @@ let cenario = null;
 let tentou = false;
 
 const movimentoReduzido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Tela larga: a capa repete o papel de lado e a saída rasgada não bate (mesmo valor do @media em css/capa.css). */
+const telaLarga = () => matchMedia('(min-aspect-ratio: 3/4)').matches;
 
 /** Texto digitado pela pessoa (o local da dor) nunca entra cru no HTML. */
 const esc = (texto) => String(texto).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -125,7 +127,7 @@ function capa() {
  */
 function iniciar(botaoIniciar) {
   if (botaoIniciar.classList.contains('pressionado')) return; // segundo toque durante os 2 quadros
-  if (movimentoReduzido()) return ir('perfil');
+  if (movimentoReduzido() || telaLarga()) return ir('perfil');
   botaoIniciar.classList.add('pressionado');
   setTimeout(() => {
     ir('perfil');
