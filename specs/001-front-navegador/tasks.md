@@ -18,6 +18,7 @@ Formato: `[ID] [P?] Descrição (issue)`. Marque `[x]` só depois de verificar.
 - [ ] T014 Documentação de limitações e riscos (#14)
 - [ ] T015 Relatório final e termo de encerramento (#15)
 - [ ] T016 Ensaio geral e apresentação (#16)
+- [x] T017 Prettier e oxlint no CI, com os comandos no AGENTS.md e no README (#29)
 
 Animações e layout seguem as seções 7 e 8 do guia: stop motion a 12 quadros por segundo, nada se mexe com movimento reduzido, e a tela "Triagem encerrada" tem o texto centralizado.
 

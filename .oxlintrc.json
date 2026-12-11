@@ -1,0 +1,9 @@
+{
+  "overrides": [
+    {
+      // Scripts clássicos: o que textos.js e fluxo.js declaram é usado pelo app.js.
+      "files": ["js/textos.js", "js/fluxo.js"],
+      "rules": { "no-unused-vars": "off" }
+    }
+  ]
+}
